@@ -1,31 +1,40 @@
-import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ScrollView, View } from 'react-native';
+
+// Import components from Home folder
+import HeroCarousel from './Home/HeroCarousel';
+import CategoryGrid from './Home/CategoryGrid';
+import EditorsPick from './Home/EditorsPick';
+import HastakalaSection from './Home/HastakalaSection';
+import CollectionsSection from './Home/CollectionsSection';
+import ShuddhaSection from './Home/ShuddhaSection';
 
 const Home = ({ navigation }) => {
-  const handleLogout = async () => {
-    try {
-      await AsyncStorage.removeItem('userToken');
-      await AsyncStorage.removeItem('userData');
-      console.log("✅ User logged out, storage cleared");
-
-      // Redirect to Login (if using navigation)
-      navigation.replace("Login"); 
-    } catch (error) {
-      console.error("❌ Error clearing storage:", error);
-    }
-  };
-
   return (
-    <View className="flex-1 items-center justify-center">
-      <Text className="text-lg">Home</Text>
-      
-      <TouchableOpacity 
-        onPress={handleLogout} 
-        className="mt-4 bg-red-500 px-4 py-2 rounded"
-      >
-        <Text className="text-white">Logout</Text>
-      </TouchableOpacity>
+    <View className="flex-1 bg-cream-50">
+      {/* Scrollable Content */}
+      <ScrollView showsVerticalScrollIndicator={false} className="flex-1">
+        {/* Hero Carousel */}
+        <HeroCarousel />
+
+        {/* Hastakala Section */}
+        <HastakalaSection />
+
+        {/* Category Grid */}
+        <CategoryGrid />
+
+        {/* Collections Section (Smriti & Pavitra) */}
+        <CollectionsSection />
+        
+        {/* Editor's Pick Section */}
+        <EditorsPick />
+
+        {/* Shuddha Section */}
+        <ShuddhaSection />
+
+        {/* Bottom spacing */}
+        <View className="h-10" />
+      </ScrollView>
     </View>
   );
 };
